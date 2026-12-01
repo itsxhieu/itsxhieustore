@@ -1,1 +1,218 @@
 
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ITSXHIEU STORE | Fashion & Lifestyle</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--black:#171717;--cream:#f5f2ec;--gold:#b79a72}
+body{font-family:Arial,sans-serif;color:var(--black);background:#fff}
+button,input{font:inherit}
+button{cursor:pointer}
+header{background:#171717;color:white;padding:20px 6%;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:900;letter-spacing:3px}
+.logo span{color:var(--gold)}
+nav{display:flex;gap:25px;align-items:center}
+nav button{background:none;border:0;color:white;font-size:13px}
+.hero{background:var(--cream);padding:65px 7%;display:grid;grid-template-columns:1fr 1fr;gap:35px;align-items:center}
+.hero small{letter-spacing:4px;color:#997b55}
+.hero h1{font-size:clamp(40px,6vw,76px);line-height:1.05;margin:22px 0}
+.hero p{color:#666;line-height:1.8;max-width:430px}
+.hero img{width:100%;height:420px;object-fit:cover}
+.btn{background:#171717;color:white;border:0;padding:15px 25px;margin-top:25px;letter-spacing:1px}
+.btn:hover{background:#947b5e}
+section{padding:65px 7%}
+.heading{text-align:center;margin-bottom:35px}
+.heading small{color:#a18766;letter-spacing:3px}
+.heading h2{font-size:32px;margin-top:12px}
+.filters{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-bottom:28px}
+.filters button{padding:10px 20px;border:1px solid #ddd;background:white}
+.filters button.active{background:#171717;color:white}
+.search{display:block;max-width:420px;width:100%;padding:13px;margin:0 auto 30px;border:1px solid #ddd}
+.products{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.product img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#eee}
+.product h3{font-size:15px;margin:12px 0 7px}
+.product p{color:#8b7559;font-weight:bold}
+.product button{width:100%;padding:12px;border:1px solid #222;background:white;margin-top:12px}
+.product button:hover{background:#171717;color:white}
+.tag{font-size:10px;letter-spacing:2px;color:#9b805e}
+.banner{background:#171717;color:white;text-align:center;padding:55px 20px}
+.banner h2{font-size:32px;margin-bottom:12px}
+#cart,#orders{background:var(--cream)}
+.cart-row{display:flex;justify-content:space-between;gap:15px;padding:15px 0;border-bottom:1px solid #ddd;align-items:center}
+.cart-row button{padding:5px 10px}
+.total{text-align:right;font-size:22px;margin-top:25px;font-weight:bold}
+.form{max-width:550px;margin:25px auto;display:grid;gap:12px}
+.form input,.form textarea{padding:14px;border:1px solid #ccc;width:100%}
+footer{background:#171717;color:white;text-align:center;padding:35px;line-height:2}
+.modal{display:none;position:fixed;inset:0;background:#0009;z-index:20;align-items:center;justify-content:center;padding:15px}
+.modal-content{background:white;padding:25px;max-width:500px;width:100%;max-height:90vh;overflow:auto}
+.modal-content h2{margin-bottom:20px}
+.close{float:right;border:0;background:none;font-size:25px}
+@media(max-width:800px){
+ .hero{grid-template-columns:1fr;padding:40px 6%}
+ .hero img{height:300px}
+ .products{grid-template-columns:repeat(2,1fr);gap:13px}
+ nav{gap:10px}
+ nav button{font-size:11px}
+ header{padding:17px 4%}
+ .logo{font-size:19px}
+ section{padding:45px 5%}
+}
+@media(max-width:380px){.products{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">ITSXHIEU<span>.</span></div>
+ <nav>
+  <button onclick="go('shop')">SHOP</button>
+  <button onclick="go('orders')">ĐƠN HÀNG</button>
+  <button onclick="go('cart')">GIỎ HÀNG (<span id="count">0</span>)</button>
+ </nav>
+</header>
+
+<div class="hero">
+ <div>
+  <small>NEW COLLECTION 2026</small>
+  <h1>DRESS YOUR WAY.<br>DEFINE YOUR STYLE.</h1>
+  <p>Khám phá phong cách thời trang hiện đại. Tối giản, tinh tế và khác biệt. ITSXHIEU – Wear your identity.</p>
+  <button class="btn" onclick="go('shop')">KHÁM PHÁ NGAY →</button>
+ </div>
+ <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=900" alt="Fashion collection">
+</div>
+
+<section id="shop">
+ <div class="heading">
+  <small>ITSXHIEU COLLECTION</small>
+  <h2>SẢN PHẨM NỔI BẬT</h2>
+ </div>
+ <input class="search" id="search" placeholder="Tìm kiếm sản phẩm..." oninput="render()">
+ <div class="filters">
+  <button class="active" onclick="filter('Tất cả',this)">Tất cả</button>
+  <button onclick="filter('Áo',this)">Áo</button>
+  <button onclick="filter('Quần',this)">Quần</button>
+  <button onclick="filter('Giày',this)">Giày</button>
+ </div>
+ <div class="products" id="products"></div>
+</section>
+
+<div class="banner">
+ <h2>WEAR YOUR IDENTITY.</h2>
+ <p>Style is a way to say who you are.</p>
+</div>
+
+<section id="cart">
+ <div class="heading"><small>YOUR SELECTION</small><h2>GIỎ HÀNG</h2></div>
+ <div id="cartItems"></div>
+ <div class="total" id="total">Tổng: 0₫</div>
+ <div style="text-align:right"><button class="btn" onclick="checkout()">TIẾN HÀNH ĐẶT HÀNG</button></div>
+</section>
+
+<section id="orders">
+ <div class="heading"><small>ORDER HISTORY</small><h2>ĐƠN HÀNG CỦA BẠN</h2></div>
+ <div id="orderList">Chưa có đơn hàng.</div>
+</section>
+
+<div class="modal" id="modal">
+ <div class="modal-content">
+  <button class="close" onclick="closeModal()">×</button>
+  <h2>THÔNG TIN ĐẶT HÀNG</h2>
+  <form class="form" id="orderForm">
+   <input id="name" placeholder="Họ và tên" required>
+   <input id="phone" placeholder="Số điện thoại" required>
+   <textarea id="address" placeholder="Địa chỉ giao hàng" required></textarea>
+   <p id="checkoutTotal"></p>
+   <button class="btn" type="submit">XÁC NHẬN ĐẶT HÀNG</button>
+  </form>
+ </div>
+</div>
+
+<footer>
+ <h2>ITSXHIEU STORE.</h2>
+ <p>WEAR YOUR IDENTITY.</p>
+ <p>Fashion · Lifestyle · Confidence</p>
+ <small>© 2026 ITSXHIEU STORE</small>
+</footer>
+
+<script>
+const products=[
+ {id:1,name:"Essential Oversized Tee",cat:"Áo",price:390000,img:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600"},
+ {id:2,name:"Premium White Shirt",cat:"Áo",price:590000,img:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?w=600"},
+ {id:3,name:"Urban Wide Leg Pants",cat:"Quần",price:690000,img:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=600"},
+ {id:4,name:"Minimalist Sneakers",cat:"Giày",price:1190000,img:"https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=600"}
+];
+let cart=JSON.parse(localStorage.getItem("itsx-cart")||"[]");
+let orders=JSON.parse(localStorage.getItem("itsx-orders")||"[]");
+let current="Tất cả";
+const money=n=>n.toLocaleString("vi-VN")+"₫";
+function save(){
+ localStorage.setItem("itsx-cart",JSON.stringify(cart));
+ localStorage.setItem("itsx-orders",JSON.stringify(orders));
+}
+function render(){
+ const q=document.getElementById("search").value.toLowerCase();
+ document.getElementById("products").innerHTML=products.filter(p=>(current==="Tất cả"||p.cat===current)&&p.name.toLowerCase().includes(q)).map(p=>`
+ <article class="product">
+ <img src="${p.img}" alt="${p.name}">
+ <div class="tag">ITSXHIEU COLLECTION</div>
+ <h3>${p.name}</h3><p>${money(p.price)}</p>
+ <button onclick="add(${p.id})">+ THÊM VÀO GIỎ</button>
+ </article>`).join("")||"Không tìm thấy sản phẩm";
+}
+function filter(cat,el){
+ current=cat;
+ document.querySelectorAll(".filters button").forEach(b=>b.classList.remove("active"));
+ el.classList.add("active");render();
+}
+function add(id){
+ const item=cart.find(p=>p.id===id);
+ if(item)item.qty++;
+ else cart.push({...products.find(p=>p.id===id),qty:1});
+ update();alert("Đã thêm sản phẩm vào giỏ hàng!");
+}
+function update(){
+ save();
+ document.getElementById("count").textContent=cart.reduce((s,p)=>s+p.qty,0);
+ document.getElementById("cartItems").innerHTML=cart.length?cart.map(p=>`
+ <div class="cart-row"><div><b>${p.name}</b><br>${money(p.price)}</div>
+ <div><button onclick="qty(${p.id},-1)">−</button> ${p.qty} <button onclick="qty(${p.id},1)">+</button></div>
+ <b>${money(p.price*p.qty)}</b></div>`).join(""):"Giỏ hàng đang trống.";
+ document.getElementById("total").textContent="Tổng: "+money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+ renderOrders();
+}
+function qty(id,d){
+ const p=cart.find(x=>x.id===id);if(p)p.qty+=d;
+ cart=cart.filter(p=>p.qty>0);update();
+}
+function go(id){document.getElementById(id).scrollIntoView({behavior:"smooth"});}
+function checkout(){
+ if(!cart.length)return alert("Giỏ hàng đang trống!");
+ document.getElementById("checkoutTotal").textContent="Tổng thanh toán: "+money(cart.reduce((s,p)=>s+p.price*p.qty,0));
+ document.getElementById("modal").style.display="flex";
+}
+function closeModal(){document.getElementById("modal").style.display="none";}
+document.getElementById("orderForm").addEventListener("submit",e=>{
+ e.preventDefault();
+ const order={
+ code:"ITS-"+Date.now().toString().slice(-7),
+ name:document.getElementById("name").value,
+ phone:document.getElementById("phone").value,
+ address:document.getElementById("address").value,
+ items:cart.map(p=>({...p})),
+ total:cart.reduce((s,p)=>s+p.price*p.qty,0),
+ date:new Date().toLocaleString("vi-VN")
+ };
+ orders.unshift(order);cart=[];update();closeModal();e.target.reset();
+ alert("Đặt hàng thành công trên bản demo!");go("orders");
+});
+function renderOrders(){
+ document.getElementById("orderList").innerHTML=orders.length?orders.map(o=>`
+ <div class="cart-row"><div><b>${o.code}</b><br>${o.name} · ${o.phone}<br>${o.address}<br><small>${o.date}</small></div><b>${money(o.total)}</b></div>`).join(""):"Chưa có đơn hàng.";
+}
+render();update();
+</script>
+</body>
+</html>
